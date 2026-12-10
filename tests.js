@@ -194,3 +194,19 @@ test("T31 (R3) Changing the object from getData() does not change the real khata
   equal(k.getData().customers.length, 1, "No fake customer inside");
   equal(k.getData().customers[0].name, "Ahmed", "Real name untouched");
 });
+
+// Task 8 (R8): one udhaar entry cannot be more than Rs 5,000
+test("T32 (R8) A single udhaar of exactly Rs 5,000 is accepted", () => {
+  const k = createKhata();
+  accepted(k.addCustomer({ name: "Ahmed", phone: "0300-1", limit: 20000 }), "Customer with headroom");
+  accepted(k.addUdhaar("0300-1", 5000, "2026-12-01"), "Exactly Rs 5,000 in one entry");
+  equal(k.getBalance("0300-1"), 5000, "Balance after the big entry");
+});
+test("T33 (R8, R6) Rs 5,001 in one entry is refused and the balance stays, even with limit headroom", () => {
+  const k = createKhata();
+  accepted(k.addCustomer({ name: "Ahmed", phone: "0300-1", limit: 20000 }), "Customer with headroom");
+  accepted(k.addUdhaar("0300-1", 1000, "2026-12-01"), "Opening udhaar");
+  const r = k.addUdhaar("0300-1", 5001, "2026-12-02"); refused(r, "Rs 5,001 in one entry");
+  if (!/5,?000/.test(r.error)) throw new Error("Message should name the cap, got: " + r.error);
+  equal(k.getBalance("0300-1"), 1000, "Balance unchanged");
+});

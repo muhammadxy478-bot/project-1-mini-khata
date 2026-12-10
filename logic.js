@@ -1,6 +1,9 @@
 // logic.js: the rules only.
 // No page, no DOM, no browser storage. Every function here is pure.
 // R1-R6 are complete. Task 6 added savedData validation and getData() (R7, R3).
+// Task 8 added R8: one udhaar entry cannot be more than Rs 5,000.
+
+var MAX_UDHAAR = 5000;
 
 function createKhata(savedData) {
   var customers = customersFrom(savedData);
@@ -138,6 +141,11 @@ function createKhata(savedData) {
     var badAmount = amountProblem(amount);
     if (badAmount !== null) {
       return badAmount;
+    }
+
+    // R8: one entry only. Exactly MAX_UDHAAR is allowed, one rupee more is not.
+    if (amount > MAX_UDHAAR) {
+      return refuse("A single udhaar cannot be more than Rs " + MAX_UDHAAR + ".");
     }
 
     // R4: exactly at the limit is allowed, one rupee over is not.

@@ -7,7 +7,7 @@ The person using it is the shopkeeper, on one device and one browser. They are n
 
 ## Features
 - Add a customer with a name, a phone number and an udhaar limit.
-- Add udhaar (money owed) to a customer.
+- Add udhaar (money owed) to a customer, one entry at a time, up to Rs 2,000 per entry (R8).
 - Receive a payment from a customer.
 - Show every customer with their current balance.
 - Keep all data after a page refresh (see R7 and its stated exception).
@@ -32,6 +32,9 @@ The person using it is the shopkeeper, on one device and one browser. They are n
   - The message is one short plain-English sentence naming the reason and, where useful, the relevant amount or limit.
 - R7: The data is still there after refreshing the page.
   - Stated exception: if the browser blocks or fills `localStorage`, the app keeps working in memory and shows a permanent warning that entries will be lost on refresh. This is the only case where R7 does not hold.
+- R8: A single udhaar entry cannot be more than Rs 2,000. Exactly Rs 2,000 is allowed; Rs 2,001 or more is refused and nothing changes.
+  - This caps one entry, not the customer's total. Several entries can still add up past Rs 2,000, as long as each one is within the cap.
+  - R8 applies on top of R4: a new udhaar must pass both the per-entry cap and the customer's limit.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -40,6 +43,7 @@ The person using it is the shopkeeper, on one device and one browser. They are n
 - A second customer with the same phone number, including one that differs only by leading or trailing spaces → refused (R1).
 - Amount is 0, negative, decimal, text, `NaN` or `Infinity` → refused (R2). Amounts are not rounded and not silently converted.
 - Udhaar that lands exactly on the limit → accepted. One rupee over the limit → refused and the balance stays the same (R4, R6).
+- A single udhaar of exactly Rs 2,000 → accepted when the limit also allows it. Rs 2,001 or more in one entry → refused and nothing changes, even if the customer still has limit headroom (R8, R6).
 - Payment exactly equal to the balance → accepted, and the balance becomes 0. One rupee more, or any payment on a balance of 0 → refused; the balance never goes negative (R5, R6).
 - Date is empty or missing → refused. Any other non-empty date string is accepted and stored as given; no format or future-date check (dates are kept for the record only).
 - An unknown phone number:
@@ -68,3 +72,4 @@ The person using it is the shopkeeper, on one device and one browser. They are n
 ## Change log
 - Version 1: first version
 - Version 1.1: spec filled in from client-brief.md, with the v1 decisions agreed with the owner: no edit or delete, R5 enforced strictly, date accepted as any non-empty string, unknown phone returns 0 for `getBalance`, in-memory fallback with a warning banner, and a re-read-without-merge check for a second tab.
+- Version 1.2: client change. New rule R8: a single udhaar entry cannot be more than Rs 2,000 (exactly Rs 2,000 allowed, Rs 2,001 or more refused with nothing changed). R8 sits on top of R4 as a per-entry cap and does not change the customer total.
