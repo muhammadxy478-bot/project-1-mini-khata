@@ -1,8 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Khata</title>
+<style>
+  body { font: 16px/1.5 Arial, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 14px; color: #222; }
+  h1 { margin: 0 0 16px; font-size: 24px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; }
+  .warning { background: #fff4d6; border: 1px solid #e0b400; border-radius: 5px; padding: 10px 12px; margin: 0 0 12px; }
+  .message { min-height: 24px; margin: 0 0 4px; padding: 6px 10px; border-radius: 5px; }
+  .message.ok { background: #dff3e6; }
+  .message.error { background: #fbe0dc; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  label { display: flex; flex-direction: column; font-size: 13px; color: #444; }
+  input { font: inherit; padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; width: 170px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #1b5e20; background: #2e7d32; color: #fff; border-radius: 4px; cursor: pointer; }
+  button.secondary { border-color: #555; background: #616161; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e2e2e2; }
+  th { font-size: 13px; text-transform: uppercase; color: #555; }
+  td.num { text-align: right; white-space: nowrap; }
+  .muted { color: #777; }
+</style>
+</head>
 <body>
   <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <div id="warning" class="warning" hidden></div>
+  <p id="message" class="message" role="status" aria-live="polite"></p>
+
+  <section>
+    <h2>Add a customer</h2>
+    <form id="customer-form">
+      <label>Name <input id="customer-name" type="text" autocomplete="name"></label>
+      <label>Phone <input id="customer-phone" type="text" inputmode="tel" autocomplete="tel"></label>
+      <label>Udhaar limit (Rs) <input id="customer-limit" type="text" inputmode="numeric"></label>
+      <button type="submit">Add customer</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Udhaar and payments</h2>
+    <form id="entry-form">
+      <label>Phone <input id="entry-phone" type="text" inputmode="tel"></label>
+      <label>Amount (Rs) <input id="entry-amount" type="text" inputmode="numeric"></label>
+      <label>Date <input id="entry-date" type="date"></label>
+      <button type="button" id="add-udhaar">Add udhaar</button>
+      <button type="button" id="add-payment" class="secondary">Receive payment</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Customers</h2>
+    <p id="empty" class="muted" hidden>No customers yet.</p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Phone</th><th class="num">Balance</th><th class="num">Limit</th><th class="num">Can still take</th></tr>
+      </thead>
+      <tbody id="customers-body"></tbody>
+    </table>
+  </section>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
