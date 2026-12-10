@@ -25,6 +25,8 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+-- Always read `spec.md`, `plan.md`, and `tasks.md` before writing or changing any code.
+- Keep `logic.js` completely pure with zero DOM or `localStorage` access.
+- Never edit or delete the existing 8 tests in `tests.js`.
+- Ask for my confirmation before moving from planning to code changes.
+
